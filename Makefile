@@ -8,9 +8,12 @@ LDLIBS += -lSDL3
 
 BIN = chip8
 TESTDIR = tests
+SRCDIR = src
+OBJDIR = obj
+INCDIR = inc
 TESTS = $(wildcard $(TESTDIR)/*.ch8)
-SRCS = $(wildcard *.c)
-OBJS = $(SRCS:.c=.o)
+SRCS = $(wildcard $(SRCDIR)/*.c)
+OBJS = $(SRCS:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 .PHONY: all
 all: $(BIN)
@@ -18,9 +21,10 @@ all: $(BIN)
 $(BIN): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $@ $(LDLIBS)
 
-%.o: %.c chip8.h
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+$(OBJS): $(OBJDIR)/%.o: $(SRCDIR)/%.c
+	mkdir -p $(OBJDIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@ -I $(INCDIR)
 
 .PHONY: clean
 clean:
-	rm -rf $(OBJS) $(BIN) 
+	rm -rf $(OBJDIR) $(BIN) 
