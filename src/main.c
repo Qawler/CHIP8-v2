@@ -76,9 +76,9 @@ int main(int argc, char **argv){
         while (SDL_PollEvent(&e)){
             if (e.type == SDL_EVENT_QUIT) {running = 0;}
         }
-        update_keyboard(&cpu);
-
+        
         while (now >= next_cpu){ //Runs cpu, even if next_cpu falls behind
+            update_keyboard(&cpu);
             cycle(&cpu);
             next_cpu += cpu_period;
         }
